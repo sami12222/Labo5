@@ -1,0 +1,43 @@
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# === Environment / Config ===
+.env
+.DS_Store
+
+# === Logs / Temp ===
+*.log
+logs/
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# === IDE / OS files ===
+.vscode/
+.idea/
+Thumbs.db
+*.swp
+*~
+
+# === Build / Cache ===
+dist/
+build/
+.cache/
+coverage/
+
+# === MQTT / Local tools ===
+mqttfx-*
+mosquitto.log
+mosquitto.conf
+data/
+*.db
+
+# === Generated files ===
+public/uploads/
+public/temp/

@@ -1,0 +1,46 @@
+<!--
+Fichier : index.ejs
+Auteur  : Sami Abdelkhalek
+Date    : Octobre 2025
+Description :
+  Page principale du Laboratoire 5.
+  - Affiche la liste des items en temps réel.
+  - Formulaire d’ajout / modification / suppression.
+  - Inclut les partials : header.ejs et footer.ejs.
+-->
+
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labo 5</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <%- include('../partials/header.ejs') %>
+
+      <h2>Liste d’items</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nom</th><th>Prix</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <% (items || []).forEach(function(it){ %>
+            <tr>
+              <td><%= it.id %></td>
+              <td><%= it.nom %></td>
+              <td><%= Number(it.prix).toFixed(2) %></td>
+              <td><%= new Date(it.dateCreation).toLocaleString() %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <%- include('../partials/footer.ejs') %>
+    </div>
+    <script src="/script.js"></script>
+  </body>
+</html>

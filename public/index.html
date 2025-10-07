@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laboratoire 5 - Liste d’items (MQTT Sync)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Laboratoire 5 — Liste d’items synchronisée MQTT</h1>
+
+    <section class="status">
+      <span id="mqttStatus">MQTT: inconnu</span> •
+      <span id="wsStatus">Socket: déconnecté</span>
+    </section>
+
+    <section>
+      <h2>Liste des items</h2>
+      <div class="table-wrap">
+        <table id="itemsTable">
+          <thead>
+            <tr>
+              <th data-field="id">ID ▲▼</th>
+              <th data-field="nom">Nom ▲▼</th>
+              <th data-field="prix">Prix ▲▼</th>
+              <th data-field="dateCreation">Date de création ▲▼</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="forms">
+      <div class="card">
+        <h3>Ajouter un item</h3>
+        <form id="formAdd">
+          <label>Nom <input name="nom" required /></label>
+          <label>Prix <input name="prix" type="number" step="0.01" required /></label>
+          <button type="submit">Ajouter</button>
+        </form>
+        <div class="feedback" id="fbAdd"></div>
+      </div>
+
+      <div class="card">
+        <h3>Supprimer par ID</h3>
+        <form id="formDelId">
+          <label>ID <input name="id" type="number" min="1" required /></label>
+          <button type="submit">Supprimer</button>
+        </form>
+        <div class="feedback" id="fbDelId"></div>
+      </div>
+
+      <div class="card">
+        <h3>Supprimer par nom</h3>
+        <form id="formDelName">
+          <label>Nom <input name="nom" required /></label>
+          <button type="submit">Supprimer</button>
+        </form>
+        <div class="feedback" id="fbDelName"></div>
+      </div>
+
+      <div class="card">
+        <h3>Modifier un item</h3>
+        <form id="formUpdate">
+          <label>ID <input name="id" type="number" min="1" required /></label>
+          <label>Nouveau nom <input name="nom" placeholder="(laisser vide pour ne pas changer)" /></label>
+          <label>Nouveau prix <input name="prix" type="number" step="0.01" placeholder="(laisser vide pour ne pas changer)" /></label>
+          <button type="submit">Modifier</button>
+        </form>
+        <div class="feedback" id="fbUpdate"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
