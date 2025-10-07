@@ -40,7 +40,7 @@ module.exports = function buildItemsRouter(itemList, publish, broadcast) {
     });
 
     broadcast();
-    res.status(201).json(item);
+    res.status(201).json(item);// Retourne l'objet créé au client avec le code HTTP 201 (Created)
   });
 
   // Suppression par ID

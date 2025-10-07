@@ -1,4 +1,20 @@
-/* Laboratoire 5 — version factorisée */
+/**
+ * Fichier : server.js
+ * Auteur  : Sami Abdelkhalek
+ * Date    : Octobre 2025
+ * Description :
+ *  Point d'entrée principal du Laboratoire 5 (MQTT + REST + Socket.io).
+ *  - Initialise le serveur Express et Socket.io.
+ *  - Configure le broker MQTT local (Mosquitto).
+ *  - Monte les routes REST pour la gestion des items.
+ *  - Assure la synchronisation en temps réel entre client et serveur.
+ *
+ * Architecture RESTful :
+ *  - Routes  → ./routes/item.routes.js
+ *  - MQTT    → ./mqtt/mqtt.js
+ *  - Socket  → ./sockets/io.js
+ *  - Modèles → ./modules/
+ */
 const path = require('path');
 const express = require('express');
 const bodyParser = require('body-parser');

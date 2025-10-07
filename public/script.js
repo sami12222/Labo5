@@ -161,7 +161,6 @@ socket.on('items', (items) => {
   draw(items);
 });
 
-// ====== Ping MQTT status via REST simple (optionnel) ======
 // (On n'a pas un vrai statut MQTT côté client, on peut juste informer via WebSocket côté serveur plus tard si besoin)
 mqttStatus.textContent = 'MQTT: connecté (serveur)'; // indicatif pour l’UI
 
